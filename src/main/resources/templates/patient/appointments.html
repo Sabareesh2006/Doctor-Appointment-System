@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏥 Healthcare System</h2>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/patient/dashboard}" class="nav-link">Dashboard</a>
+                <a th:href="@{/patient/book-appointment}" class="nav-link">Book Appointment</a>
+                <a th:href="@{/patient/appointments}" class="nav-link active">My Appointments</a>
+                <a th:href="@{/patient/profile}" class="nav-link">Profile</a>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>My Appointments</h1>
+            <p>View and manage all your appointments</p>
+        </div>
+
+        <div th:if="${message}" class="alert alert-success">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${appointments.isEmpty()}" class="empty-state">
+            <p>You haven't booked any appointments yet.</p>
+            <a th:href="@{/patient/book-appointment}" class="btn btn-primary">Book Your First Appointment</a>
+        </div>
+
+        <div th:if="${!appointments.isEmpty()}" class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor</th>
+                        <th>Specialty</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.id}">#1</td>
+                        <td th:text="${appointment.doctor.user.fullName}">Dr. Smith</td>
+                        <td th:text="${appointment.doctor.specialty}">Cardiology</td>
+                        <td th:text="${#temporals.format(appointment.appointmentDate, 'dd-MM-yyyy')}">01-12-2025</td>
+                        <td th:text="${#temporals.format(appointment.appointmentTime, 'HH:mm')}">10:00</td>
+                        <td>
+                            <span class="badge" th:classappend="${appointment.status.toString()}" 
+                                  th:text="${appointment.status}">PENDING</span>
+                        </td>
+                        <td th:text="${appointment.reason}">Regular checkup</td>
+                        <td>
+                            <form th:action="@{/patient/appointments/{id}/cancel(id=${appointment.id})}" 
+                                  method="post" style="display: inline;"
+                                  th:if="${appointment.status.toString() != 'CANCELLED' && appointment.status.toString() != 'COMPLETED'}">
+                                <button type="submit" class="btn btn-small btn-danger" 
+                                        onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel</button>
+                            </form>
+                            <span th:if="${appointment.status.toString() == 'CANCELLED' || appointment.status.toString() == 'COMPLETED'}">-</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Doctor Appointment Booking System</p>
+    </footer>
+</body>
+</html>

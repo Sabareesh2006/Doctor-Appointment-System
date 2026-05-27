@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏥 Healthcare System</h2>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/doctor/dashboard}" class="nav-link active">Dashboard</a>
+                <a th:href="@{/doctor/appointments}" class="nav-link">Appointments</a>
+                <a th:href="@{/doctor/schedule}" class="nav-link">Schedule</a>
+                <a th:href="@{/doctor/profile}" class="nav-link">Profile</a>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1>Welcome, Dr. <span th:text="${user.fullName}">Doctor</span>! 👨‍⚕️</h1>
+            <p class="dashboard-subtitle">Manage your appointments and schedule</p>
+        </div>
+
+        <div th:if="${message}" class="alert alert-success">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3 th:text="${todayAppointments.size()}">0</h3>
+                    <p>Today's Appointments</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-content">
+                    <h3 th:text="${upcomingAppointments.size()}">0</h3>
+                    <p>Upcoming Appointments</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Today's Appointments</h2>
+            <div th:if="${todayAppointments.isEmpty()}" class="empty-state">
+                <p>No appointments scheduled for today.</p>
+            </div>
+            <div th:if="${!todayAppointments.isEmpty()}" class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Patient</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="appointment : ${todayAppointments}">
+                            <td th:text="${#temporals.format(appointment.appointmentTime, 'HH:mm')}">10:00</td>
+                            <td th:text="${appointment.patient.user.fullName}">John Doe</td>
+                            <td th:text="${appointment.reason}">Regular checkup</td>
+                            <td>
+                                <span class="badge" th:classappend="${appointment.status.toString()}" 
+                                      th:text="${appointment.status}">PENDING</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/doctor/appointments/{id}/confirm(id=${appointment.id})}" 
+                                      method="post" style="display: inline;"
+                                      th:if="${appointment.status.toString() == 'PENDING'}">
+                                    <button type="submit" class="btn btn-small btn-success">Confirm</button>
+                                </form>
+                                <button type="button" class="btn btn-small btn-primary" 
+                                        th:if="${appointment.status.toString() == 'CONFIRMED'}"
+                                        onclick="openCompleteModal([[${appointment.id}]])">Complete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="quick-actions">
+                <a th:href="@{/doctor/appointments}" class="action-card">
+                    <div class="action-icon">📋</div>
+                    <h3>View All Appointments</h3>
+                    <p>Manage all your appointments</p>
+                </a>
+                <a th:href="@{/doctor/schedule}" class="action-card">
+                    <div class="action-icon">🕐</div>
+                    <h3>Manage Schedule</h3>
+                    <p>Set your availability</p>
+                </a>
+                <a th:href="@{/doctor/profile}" class="action-card">
+                    <div class="action-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Update your information</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Doctor Appointment Booking System</p>
+    </footer>
+</body>
+</html>

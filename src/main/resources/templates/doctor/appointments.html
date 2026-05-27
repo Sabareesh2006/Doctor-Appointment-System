@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏥 Healthcare System</h2>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/doctor/dashboard}" class="nav-link">Dashboard</a>
+                <a th:href="@{/doctor/appointments}" class="nav-link active">Appointments</a>
+                <a th:href="@{/doctor/schedule}" class="nav-link">Schedule</a>
+                <a th:href="@{/doctor/profile}" class="nav-link">Profile</a>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>My Appointments</h1>
+            <p>View and manage all your appointments</p>
+        </div>
+
+        <div th:if="${message}" class="alert alert-success">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${appointments.isEmpty()}" class="empty-state">
+            <p>No appointments scheduled.</p>
+        </div>
+
+        <div th:if="${!appointments.isEmpty()}" class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.id}">#1</td>
+                        <td>
+                            <div>
+                                <strong th:text="${appointment.patient.user.fullName}">John Doe</strong><br>
+                                <small th:text="${appointment.patient.user.phone}">1234567890</small>
+                            </div>
+                        </td>
+                        <td th:text="${#temporals.format(appointment.appointmentDate, 'dd-MM-yyyy')}">01-12-2025</td>
+                        <td th:text="${#temporals.format(appointment.appointmentTime, 'HH:mm')}">10:00</td>
+                        <td th:text="${appointment.reason}">Regular checkup</td>
+                        <td>
+                            <span class="badge" th:classappend="${appointment.status.toString()}" 
+                                  th:text="${appointment.status}">PENDING</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <form th:action="@{/doctor/appointments/{id}/confirm(id=${appointment.id})}" 
+                                      method="post" style="display: inline;"
+                                      th:if="${appointment.status.toString() == 'PENDING'}">
+                                    <button type="submit" class="btn btn-small btn-success">Confirm</button>
+                                </form>
+                                <button type="button" class="btn btn-small btn-primary" 
+                                        th:if="${appointment.status.toString() == 'CONFIRMED'}"
+                                        onclick="showCompleteForm([[${appointment.id}]])">Complete</button>
+                                <form th:action="@{/doctor/appointments/{id}/cancel(id=${appointment.id})}" 
+                                      method="post" style="display: inline;"
+                                      th:if="${appointment.status.toString() != 'CANCELLED' && appointment.status.toString() != 'COMPLETED'}">
+                                    <button type="submit" class="btn btn-small btn-danger" 
+                                            onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel</button>
+                                </form>
+                            </div>
+                            <div th:id="'completeForm' + ${appointment.id}" style="display: none; margin-top: 10px;">
+                                <form th:action="@{/doctor/appointments/{id}/complete(id=${appointment.id})}" method="post">
+                                    <textarea name="notes" class="form-control" rows="2" placeholder="Consultation notes"></textarea>
+                                    <textarea name="prescription" class="form-control" rows="2" placeholder="Prescription" style="margin-top: 5px;"></textarea>
+                                    <button type="submit" class="btn btn-small btn-primary" style="margin-top: 5px;">Save & Complete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Doctor Appointment Booking System</p>
+    </footer>
+
+    <script>
+        function showCompleteForm(appointmentId) {
+            const formDiv = document.getElementById('completeForm' + appointmentId);
+            formDiv.style.display = formDiv.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Doctor Appointment System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🏥 Healthcare System</h1>
+                <h2>Choose Registration Type</h2>
+            </div>
+
+            <div class="register-choice">
+                <a th:href="@{/register/patient}" class="choice-card">
+                    <div class="choice-icon">🧑‍💼</div>
+                    <h3>Register as Patient</h3>
+                    <p>Book appointments with doctors</p>
+                </a>
+
+                <a th:href="@{/register/doctor}" class="choice-card">
+                    <div class="choice-icon">👨‍⚕️</div>
+                    <h3>Register as Doctor</h3>
+                    <p>Manage your practice and appointments</p>
+                </a>
+            </div>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a th:href="@{/login}">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

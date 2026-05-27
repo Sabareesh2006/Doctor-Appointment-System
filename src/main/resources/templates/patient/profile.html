@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏥 Healthcare System</h2>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/patient/dashboard}" class="nav-link">Dashboard</a>
+                <a th:href="@{/patient/book-appointment}" class="nav-link">Book Appointment</a>
+                <a th:href="@{/patient/appointments}" class="nav-link">My Appointments</a>
+                <a th:href="@{/patient/profile}" class="nav-link active">Profile</a>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>My Profile</h1>
+            <p>View and update your personal information</p>
+        </div>
+
+        <div th:if="${message}" class="alert alert-success">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-card">
+                <h3>Account Information</h3>
+                <div class="profile-info">
+                    <div class="info-row">
+                        <span class="label">Username:</span>
+                        <span th:text="${user.username}">johndoe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span th:text="${user.email}">john@example.com</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Full Name:</span>
+                        <span th:text="${user.fullName}">John Doe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span th:text="${user.phone}">1234567890</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3>Update Personal Information</h3>
+                <form th:action="@{/patient/profile/update}" th:object="${patient}" method="post" class="profile-form">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" th:field="*{gender}" class="form-control" required>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group</label>
+                        <input type="text" id="bloodGroup" th:field="*{bloodGroup}" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" th:field="*{address}" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="tel" id="emergencyContact" th:field="*{emergencyContact}" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicalHistory">Medical History</label>
+                        <textarea id="medicalHistory" th:field="*{medicalHistory}" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Doctor Appointment Booking System</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a th:href="@{/}">
+                    <h2>🏥 Healthcare System</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/}" class="nav-link">Home</a>
+                <a th:href="@{/login}" class="nav-link">Login</a>
+                <a th:href="@{/register}" class="nav-link btn-primary">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Doctor Appointment Booking System</h1>
+            <p class="hero-subtitle">Book your medical appointments online with ease</p>
+            
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Expert Doctors</h3>
+                    <p>Connect with qualified healthcare professionals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Easy Booking</h3>
+                    <p>Schedule appointments in minutes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Platform</h3>
+                    <p>Your data is safe with us</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Real-time Updates</h3>
+                    <p>Get instant appointment confirmations</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a th:href="@{/register/patient}" class="btn btn-primary btn-large">Register as Patient</a>
+                <a th:href="@{/register/doctor}" class="btn btn-secondary btn-large">Register as Doctor</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Doctor Appointment Booking System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
